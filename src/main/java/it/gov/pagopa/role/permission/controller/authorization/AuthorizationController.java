@@ -1,6 +1,5 @@
 package it.gov.pagopa.role.permission.controller.authorization;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -62,7 +61,7 @@ public interface AuthorizationController {
     ResponseEntity<UserPermissionDTO> getUserPermissions(
             @Parameter(name = "role", description = "Role Type (eg. admin & ope_base)", required = true)
             @PathVariable("role") String role
-    ) throws JsonProcessingException;
+    );
 
 }
 
