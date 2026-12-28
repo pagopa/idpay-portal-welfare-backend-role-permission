@@ -1,6 +1,5 @@
 package it.gov.pagopa.role.permission.controller.consent;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -41,7 +40,7 @@ public interface PortalConsentController {
             value = "/consent",
             produces = { "application/json" }
     )
-    PortalConsentDTO getPortalConsent(@RequestParam(value = "userId") String userId) throws JsonProcessingException;
+    PortalConsentDTO getPortalConsent(@RequestParam(value = "userId") String userId);
 
     @Operation(
             operationId = "savePortalConsent",
@@ -66,5 +65,5 @@ public interface PortalConsentController {
             value = "/consent",
             consumes = {"application/json"}
     )
-    void savePortalConsent(@RequestParam(value = "userId") String userId, @RequestBody PortalConsentDTO consent) throws JsonProcessingException;
+    void savePortalConsent(@RequestParam(value = "userId") String userId, @RequestBody PortalConsentDTO consent);
 }

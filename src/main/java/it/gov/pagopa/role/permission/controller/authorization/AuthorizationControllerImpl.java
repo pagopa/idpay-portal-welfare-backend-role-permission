@@ -1,6 +1,5 @@
 package it.gov.pagopa.role.permission.controller.authorization;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import it.gov.pagopa.role.permission.dto.UserPermissionDTO;
 import it.gov.pagopa.role.permission.service.RolePermissionService;
 import org.springframework.http.HttpStatus;
@@ -17,7 +16,7 @@ public class AuthorizationControllerImpl implements AuthorizationController {
     }
 
     @Override
-    public ResponseEntity<UserPermissionDTO> getUserPermissions(String role) throws JsonProcessingException {
+    public ResponseEntity<UserPermissionDTO> getUserPermissions(String role) {
         UserPermissionDTO userPermissionDTO = rolePermissionService.getUserPermission(role);
         return new ResponseEntity<>(userPermissionDTO, HttpStatus.OK);
     }
