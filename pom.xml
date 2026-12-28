@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.2</version>
+        <version>4.2.1</version>
     </parent>
 
     <groupId>it.gov.pagopa</groupId>
@@ -45,7 +45,8 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>3.0.2</version>
+            <!-- 3.3.x is built for the Spring Boot 4.2.x line -->
+            <version>3.3.1</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -63,11 +64,17 @@
         <dependency>
             <groupId>org.modelmapper</groupId>
             <artifactId>modelmapper</artifactId>
+            <!-- Not managed by the Spring Boot parent; OSV-clean at 3.2.0 (no bump driver) -->
             <version>3.2.0</version>
         </dependency>
+        <!-- janino removed: it was only needed for the Janino-based <if> condition in logback-spring.xml,
+             removed in Logback 1.6.x (Boot 4.2); the config now uses the type-safe <condition> element.
+             Spring Boot 4.2 no longer manages janino either. -->
+        <!-- Nullability annotations: the Spring Framework 7 replacement for the deprecated
+             org.springframework.lang.Nullable/NonNull (version managed by the Spring Boot parent) -->
         <dependency>
-            <groupId>org.codehaus.janino</groupId>
-            <artifactId>janino</artifactId>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
         </dependency>
 
         <!--TEST-->
@@ -80,7 +87,7 @@
         <dependency>
             <groupId>de.flapdoodle.embed</groupId>
             <artifactId>de.flapdoodle.embed.mongo.spring4x</artifactId>
-            <version>4.24.0</version>
+            <version>4.33.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -101,17 +108,22 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-contract-wiremock</artifactId>
+            <!-- Not managed by the Spring Cloud 2026.0 BOM anymore (Contract left the release train);
+                 5.0.x is the standalone line, compatible with Spring Boot 4.2 -->
+            <version>5.0.3</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>net.minidev</groupId>
             <artifactId>json-smart</artifactId>
+            <!-- Version managed by the Spring Boot parent -->
         </dependency>
 
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
+            <!-- Not managed by the Spring Boot parent; GHSA-78wr-2p64-hpwj fixed in 2.14.0 (< 2.18.0); OSV-clean -->
             <version>2.18.0</version>
         </dependency>
 
@@ -119,10 +131,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Spring Cloud BOM (2026.0.x "Paddington" is the release train for Spring Boot 4.2) -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
-                <version>2025.1.1</version>
+                <version>2026.0.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -134,14 +147,18 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <!-- Version managed by the Spring Boot parent (3.16.0) -->
                 <configuration>
                     <release>25</release>
+                    <compilerArgs>
+                        <arg>-Xlint:deprecation</arg>
+                    </compilerArgs>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.42</version>
+                            <!-- Version managed by the Spring Boot parent (lombok.version) -->
+                            <version>${lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
@@ -168,7 +185,7 @@
             <plugin>
                 <groupId>io.github.git-commit-id</groupId>
                 <artifactId>git-commit-id-maven-plugin</artifactId>
-                <version>7.0.0</version>
+                <!-- Version managed by the Spring Boot parent (9.2.0) -->
                 <executions>
                     <execution>
                         <id>get-the-git-infos</id>
